@@ -745,7 +745,7 @@ static ssize_t nvt_pocket_palm_switch_proc_write(struct file *filp,const char __
 	int32_t ret;
 	int32_t tmp;
 	uint8_t pocket_palm_switch;
-	char *tmp_buf;
+	char *tmp_buf = NULL;
 
 	NVT_LOG("++\n");
 
@@ -777,7 +777,8 @@ static ssize_t nvt_pocket_palm_switch_proc_write(struct file *filp,const char __
 	NVT_LOG("pocket_palm_switch = %d\n", pocket_palm_switch);
 
 	if (mutex_lock_interruptible(&ts->lock)) {
-		return -ERESTARTSYS;
+		ret = -ERESTARTSYS;
+		goto out;
 	}
 
 #if NVT_TOUCH_ESD_PROTECT
@@ -1161,7 +1162,7 @@ static ssize_t nvt_proximity_switch_proc_write(struct file *filp,const char __us
 	int32_t ret;
 	int32_t tmp;
 	uint8_t proximity_switch;
-	char *tmp_buf;
+	char *tmp_buf = NULL;
 
 	NVT_LOG("++\n");
 
@@ -1198,7 +1199,8 @@ static ssize_t nvt_proximity_switch_proc_write(struct file *filp,const char __us
 	NVT_LOG("proximity_switch = %d\n", proximity_switch);
 
 	if (mutex_lock_interruptible(&ts->lock)) {
-		return -ERESTARTSYS;
+		ret = -ERESTARTSYS;
+		goto out;
 	}
 
 #if NVT_TOUCH_ESD_PROTECT
@@ -1271,7 +1273,7 @@ static ssize_t nvt_earphone_cable_switch_proc_write(struct file *filp,const char
 	int32_t ret;
 	int32_t tmp;
 	uint8_t earphone_cable_switch;
-	char *tmp_buf;
+	char *tmp_buf = NULL;
 
 	NVT_LOG("++\n");
 
@@ -1303,7 +1305,8 @@ static ssize_t nvt_earphone_cable_switch_proc_write(struct file *filp,const char
 	NVT_LOG("earphone_cable_switch = %d\n", earphone_cable_switch);
 
 	if (mutex_lock_interruptible(&ts->lock)) {
-		return -ERESTARTSYS;
+		ret = -ERESTARTSYS;
+		goto out;
 	}
 
 #if NVT_TOUCH_ESD_PROTECT
